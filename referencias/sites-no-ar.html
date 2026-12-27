@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sites no ar — JP Abrahão</title>
+<meta name="claude:search" content="Seção de portfólio da consultoria JP Abrahão mostrando dois sites publicados: o institucional da CCF Elétricos e a página de encomenda do Fofottone da Fofo Cozinha. Cada um aparece numa moldura de navegador com a tela real, o que o site resolve, seus recursos e o link ao vivo. Visual verde-escuro, tipografia serifada nos títulos. Serve como prova do serviço de site institucional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C1009;--surface:#131A0F;--card:#253619;--border:#3A5228;--green:#2FA36B;
+--green-light:#7FD4A2;--green-dim:#1A5C3C;--green-faint:#0D2318;--text:#E8EDE6;--muted:#9DB096;--amber:#D9A03C;
+--sora:'Sora',system-ui,sans-serif;--fraunces:'Fraunces',Georgia,serif;--inter:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--inter);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+h2{font-family:var(--fraunces);font-weight:600;font-size:clamp(28px,4vw,42px);line-height:1.13;letter-spacing:-.012em}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.wrap{padding:0 18px}}
+</style>
+</head>
+<body>
+
+<style>
+.topo{padding:72px 0 0}
+.eyebrow{font-family:var(--sora);font-size:12px;letter-spacing:.14em;color:var(--green);margin-bottom:13px}
+.sub{color:var(--text);max-width:56ch;margin-top:15px}
+</style>
+<section class="topo">
+  <div class="wrap">
+    <div class="eyebrow">SITES NO AR</div>
+    <h2>Dois sites publicados, dois problemas diferentes.</h2>
+    <p class="sub">Um vende para engenheiro de concessionária. O outro vendeu panetone no Natal.
+      Nos dois, o site é o canal de venda — não um cartão de visita.</p>
+  </div>
+</section>
+
+<style>
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:44px 0 90px}
+@media(max-width:900px){.grade{grid-template-columns:1fr;gap:34px}}
+
+.site{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;transition:border-color .22s}
+.site:hover{border-color:var(--green-dim)}
+
+/* moldura de navegador — faz ler como site de verdade */
+.chrome{display:flex;align-items:center;gap:9px;padding:11px 14px;background:var(--surface);
+  border-bottom:1px solid var(--border)}
+.bolas{display:flex;gap:5px;flex:0 0 auto}
+.bolas i{width:9px;height:9px;border-radius:50%;background:var(--border);display:block}
+.barra{flex:1;min-width:0;background:var(--green-faint);border:1px solid var(--border);border-radius:6px;
+  padding:4px 11px;font-family:var(--sora);font-size:11.5px;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* height:auto anula o atributo height do HTML, que senao vence o aspect-ratio */
+.tela{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--surface)}
+
+.corpo{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.cliente{font-family:var(--sora);font-size:19px;font-weight:600;line-height:1.25}
+.ramo{font-family:var(--sora);font-size:11.5px;letter-spacing:.07em;color:var(--green-light);margin-top:5px}
+.resolve{font-size:14.5px;color:var(--text);margin-top:14px;line-height:1.55}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{font-family:var(--sora);font-size:11.5px;color:var(--muted);background:var(--green-faint);
+  border:1px solid var(--border);border-radius:6px;padding:5px 10px}
+
+.resultado{display:inline-flex;align-items:center;gap:8px;margin-top:16px;align-self:flex-start;
+  font-family:var(--sora);font-size:13px;font-weight:600;color:#06200F;background:var(--green);
+  border-radius:7px;padding:7px 13px}
+
+.rodape{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ver{font-family:var(--sora);font-size:13.5px;font-weight:600;color:var(--green-light);text-decoration:none;
+  display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid transparent;transition:border-color .2s}
+.ver:hover,.ver:focus-visible{border-bottom-color:var(--green-light)}
+.ver svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.2;fill:none}
+.quando{font-family:var(--sora);font-size:11.5px;color:var(--muted);text-align:right}
+</style>
+<section>
+  <div class="wrap">
+    <div class="grade">
+
+      <article class="site">
+        <div class="chrome">
+          <span class="bolas" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="barra">ccfeletricos.com.br</span>
+        </div>
+        <img class="tela" src="shots/ccf.jpg" width="1024" height="768"
+             alt="Página inicial da CCF Elétricos, com as quatro etapas de suporte técnico do pedido à instalação">
+        <div class="corpo">
+          <h3 class="cliente">CCF Elétricos</h3>
+          <div class="ramo">DISTRIBUIDORA DE MATERIAL ELÉTRICO · MÉDIA E ALTA TENSÃO</div>
+          <p class="resolve">Catálogo técnico que o cliente não sabia navegar. O site passa a indicar
+            o produto certo por tensão, seção de cabo e norma da concessionária — e entrega o datasheet
+            antes do contato comercial.</p>
+          <div class="chips">
+            <span class="chip">Seletor guiado em 3 perguntas</span>
+            <span class="chip">Versão em inglês</span>
+            <span class="chip">Catálogo em PDF por e-mail</span>
+            <span class="chip">Orçamento no WhatsApp</span>
+          </div>
+          <div class="rodape">
+            <a class="ver" href="https://ccfeletricos.com.br/" target="_blank" rel="noopener">
+              Abrir o site
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M9 3H4M9 3v5"/></svg>
+            </a>
+            <span class="quando">No ar</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="site">
+        <div class="chrome">
+          <span class="bolas" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="barra">natal.fofocozinha.com.br</span>
+        </div>
+        <img class="tela" src="shots/fofo.jpg" width="1009" height="605"
+             alt="Topo da página do Fofottone, com os cinco sabores de panetone em vitrine">
+        <div class="corpo">
+          <h3 class="cliente">Fofottone · Fofo Cozinha</h3>
+          <div class="ramo">PANETONE ARTESANAL · EDIÇÃO NATAL 2026</div>
+          <p class="resolve">Encomenda de Natal que antes acontecia toda no WhatsApp, item por item.
+            A página monta a sacola, cobra por Pix ou cartão e manda o pedido fechado para a cozinha,
+            com a data de retirada já escolhida.</p>
+          <div class="chips">
+            <span class="chip">Vitrine 3D girável</span>
+            <span class="chip">Sacola e checkout</span>
+            <span class="chip">Pix e cartão</span>
+            <span class="chip">Pedido direto no WhatsApp</span>
+          </div>
+          <span class="resultado">Fornada esgotada</span>
+          <div class="rodape">
+            <a class="ver" href="https://natal.fofocozinha.com.br/" target="_blank" rel="noopener">
+              Abrir o site
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M9 3H4M9 3v5"/></svg>
+            </a>
+            <span class="quando">Campanha encerrada<br>dez/2026</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

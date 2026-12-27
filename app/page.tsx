@@ -7,13 +7,15 @@ import Logo from "./components/Logo"
 const C = {
   bg:         "#0C1009",
   surface:    "#131A0F",
-  card:       "#172014",
-  border:     "#1E2E18",
+  card:       "#253619",
+  border:     "#3A5228",
   green:      "#2FA36B",
   greenDim:   "#1A5C3C",
   greenFaint: "#0D2318",
+  greenLight: "#7FD4A2",
   text:       "#E8EDE6",
   muted:      "#9DB096",
+  darkMuted:  "#3E4F38",
 } as const
 
 const metrics = [
@@ -134,9 +136,16 @@ export default function Page() {
       <section style={{ ...wrap, padding: "96px 24px 80px" }}>
         <div className="hero-grid" style={{ marginBottom: 64 }}>
           <div>
-            <div className="fade-up-1" style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 32 }}>
-              <span className="pulse-dot" style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", backgroundColor: C.green }} />
-              <span style={{ ...titleFont, fontSize: 12, color: C.muted, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700 }}>
+            <div
+              className="fade-up-1"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 32,
+                backgroundColor: C.greenFaint, border: `1px solid ${C.greenDim}`,
+                borderRadius: 999, padding: "9px 18px 9px 14px",
+              }}
+            >
+              <span className="pulse-dot" style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", backgroundColor: C.green, boxShadow: `0 0 8px 1px ${C.green}` }} />
+              <span style={{ ...titleFont, fontSize: 12, color: C.greenLight, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700 }}>
                 Disponível para novos projetos
               </span>
             </div>
@@ -145,10 +154,10 @@ export default function Page() {
               Sua empresa não precisa{" "}
               <span style={{ color: C.green }}>de uma software house</span>.
               <br />
-              <span style={{ fontStyle: "italic", fontWeight: 400, color: C.muted }}>Precisa de resultado.</span>
+              <span style={{ color: C.text }}>Precisa de resultado.</span>
             </h1>
 
-            <p className="fade-up-3" style={{ fontSize: "clamp(16px, 2vw, 20px)", color: C.muted, lineHeight: 1.7, maxWidth: 560 }}>
+            <p className="fade-up-3" style={{ fontSize: "clamp(16px, 2vw, 20px)", color: C.text, lineHeight: 1.7, maxWidth: 560 }}>
               Sistema sob medida, automação de processos e marketing com inteligência artificial para empresas que querem reduzir custo operacional sem aumentar a folha.
             </p>
           </div>
@@ -160,10 +169,15 @@ export default function Page() {
 
         <div className="fade-up-4" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
           {metrics.map((m) => (
-            <div key={m.value} style={{ backgroundColor: C.card, border: `1px solid ${C.border}`, borderTop: `2px solid ${C.green}`, borderRadius: 8, padding: "24px 24px 20px" }}>
-              <div style={{ ...titleFont, fontWeight: 700, fontSize: "clamp(30px, 4vw, 46px)", color: C.text, lineHeight: 1, marginBottom: 8, letterSpacing: "-0.03em" }}>{m.value}</div>
-              <div style={{ fontSize: 14, color: C.text, fontWeight: 500, marginBottom: 6 }}>{m.label}</div>
-              <div style={{ fontSize: 12, color: C.muted, letterSpacing: "0.02em" }}>{m.sub}</div>
+            <div
+              key={m.value}
+              className="elevated-card"
+              tabIndex={0}
+              style={{ borderRadius: 8, padding: "24px 24px 20px" }}
+            >
+              <div style={{ ...titleFont, fontWeight: 700, fontSize: "clamp(30px, 4vw, 46px)", color: "var(--ec-primary)", lineHeight: 1, marginBottom: 8, letterSpacing: "-0.03em" }}>{m.value}</div>
+              <div style={{ fontSize: 14, color: "var(--ec-primary)", fontWeight: 500, marginBottom: 6 }}>{m.label}</div>
+              <div style={{ fontSize: 12, color: "var(--ec-caption)", letterSpacing: "0.02em" }}>{m.sub}</div>
             </div>
           ))}
         </div>
@@ -172,8 +186,8 @@ export default function Page() {
       <div style={wrap}><div style={{ height: 1, backgroundColor: C.border }} /></div>
 
       {/* PROBLEMA */}
-      <section style={{ ...wrap, padding: "104px 24px" }}>
-        <p style={{ fontSize: "clamp(18px, 2.5vw, 24px)", lineHeight: 1.7, color: C.muted, maxWidth: 700 }}>
+      <section style={{ ...wrap, padding: "104px 24px", textAlign: "center" as const }}>
+        <p style={{ fontSize: "clamp(18px, 2.5vw, 24px)", lineHeight: 1.7, color: C.text, maxWidth: "60ch", margin: "0 auto" }}>
           Toda pequena e média empresa chega no mesmo ponto.{" "}
           <span style={{ color: C.text }}>Paga três pessoas para fazer o que um sistema resolve sozinho.</span>{" "}
           Ou precisa de tecnologia sob medida e não tem orçamento para contratar uma software house.{" "}
@@ -207,7 +221,7 @@ export default function Page() {
         >
           <span style={label}>Sem custo</span>
           <h2 style={{ ...h2, marginTop: 0 }}>Diagnóstico gratuito, 30 minutos</h2>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: C.muted, maxWidth: 620 }}>
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: C.text, maxWidth: 620 }}>
             Eu atendo poucos diagnósticos por semana. Cada projeto recebe atenção real, sem entrar na fila de uma agência. Nessa conversa eu te digo, sem custo, onde sua empresa está perdendo tempo e dinheiro, e se dá para resolver.
           </p>
           <AgendarModal style={{ ...titleFont, display: "inline-block", backgroundColor: C.green, color: C.bg, padding: "15px 36px", borderRadius: 8, fontWeight: 700, fontSize: 16, border: "none", cursor: "pointer", marginTop: 8 }}>
@@ -225,13 +239,13 @@ export default function Page() {
           <div>
             <span style={label}>Sobre</span>
             <h2 style={{ ...h2, marginBottom: 26 }}>Quem resolve o problema</h2>
-            <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.75 }}>
+            <p style={{ fontSize: 16, color: C.text, lineHeight: 1.75 }}>
               Economista pela UFF. Trabalho todo dia com dados, processo e automação com IA, dentro da Pro Water, a maior empresa de clorados do Rio de Janeiro. Uso o que aprendo lá para resolver o mesmo problema em empresas menores, que não têm um departamento de TI para chamar.
             </p>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             {skills.map((s) => (
-              <div key={s} style={{ backgroundColor: C.surface, border: `1px solid ${C.border}`, borderRadius: 6, padding: "10px 14px", fontSize: 13, color: C.muted, fontWeight: 500 }}>{s}</div>
+              <div key={s} style={{ backgroundColor: C.card, border: `1px solid ${C.border}`, borderRadius: 6, padding: "10px 14px", fontSize: 13, color: C.muted, fontWeight: 500 }}>{s}</div>
             ))}
           </div>
         </div>
@@ -243,7 +257,7 @@ export default function Page() {
           <h2 style={{ ...displayFont, fontWeight: 600, fontSize: "clamp(32px, 5vw, 58px)", letterSpacing: "-0.01em", color: C.text, lineHeight: 1.1, marginBottom: 20 }}>
             Pronto para pagar menos<br />e entregar mais?
           </h2>
-          <p style={{ fontSize: 18, color: C.muted, lineHeight: 1.7, marginBottom: 40 }}>Me conta o problema. A conversa é de graça.</p>
+          <p style={{ fontSize: 18, color: C.text, lineHeight: 1.7, marginBottom: 40 }}>Me conta o problema. A conversa é de graça.</p>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
             <AgendarModal style={{ ...titleFont, display: "inline-block", backgroundColor: C.green, color: C.bg, padding: "16px 40px", borderRadius: 8, fontWeight: 700, fontSize: 18, border: "none", cursor: "pointer" }}>
               Agendar diagnóstico gratuito

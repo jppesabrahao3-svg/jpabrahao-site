@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useEffect, useMemo, useRef, useState } from "react"
 
 type MoodboardItem = { src: string; type: "image" | "video"; width: number; height: number }
@@ -73,6 +74,14 @@ const VIDEO_Z_BASE = 20
 const IMAGE_WIDTH_MIN = 140
 const IMAGE_WIDTH_MAX = 260
 const VIDEO_WIDTH = 230
+
+// Nenhum card do moodboard passa de IMAGE_WIDTH_MAX, entao o navegador nunca
+// precisa de variante maior que isso (com folga para telas de 2x).
+const SIZES_MOODBOARD = `${IMAGE_WIDTH_MAX}px`
+
+// Quantos cards do moodboard carregam de imediato. O resto fica preguicoso:
+// servir as 38 pecas de uma vez saturava a conexao e atrasava a primeira pintura.
+const CARDS_EAGER = 8
 
 function widthFor(item: MoodboardItem): number {
   if (item.type === "video") return VIDEO_WIDTH
@@ -230,10 +239,16 @@ export default function MoodboardParallax({ items, colors: C }: { items: Moodboa
               }}
             >
               {item.type === "image" ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.src} alt={`Post criado com IA para a Pro Water, exemplo ${i + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                <Image
+                  src={item.src}
+                  alt={`Post criado com IA para a Pro Water, exemplo ${i + 1}`}
+                  fill
+                  sizes="50vw"
+                  loading={i < CARDS_EAGER ? "eager" : "lazy"}
+                  style={{ objectFit: "cover" }}
+                />
               ) : (
-                <video src={item.src} muted loop autoPlay playsInline aria-label={`Vídeo criado com IA para a Pro Water, exemplo ${i + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                <video src={item.src} muted loop autoPlay playsInline preload="metadata" aria-label={`Vídeo criado com IA para a Pro Water, exemplo ${i + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
               )}
             </button>
           ))}
@@ -272,16 +287,23 @@ export default function MoodboardParallax({ items, colors: C }: { items: Moodboa
                 type="button"
                 onClick={() => setLightboxIndex(i)}
                 style={{
+                  position: "relative",
                   width: "100%", height: "100%", padding: 0, cursor: "pointer",
                   border: `1px solid ${C.border}`, borderRadius: 8, overflow: "hidden",
                   backgroundColor: C.bg, boxShadow: "0 14px 30px rgba(0,0,0,0.35)",
                 }}
               >
                 {item.type === "image" ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.src} alt={`Post criado com IA para a Pro Water, exemplo ${i + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                  <Image
+                    src={item.src}
+                    alt={`Post criado com IA para a Pro Water, exemplo ${i + 1}`}
+                    fill
+                    sizes={SIZES_MOODBOARD}
+                    loading={i < CARDS_EAGER ? "eager" : "lazy"}
+                    style={{ objectFit: "cover" }}
+                  />
                 ) : (
-                  <video src={item.src} muted loop autoPlay playsInline aria-label={`Vídeo criado com IA para a Pro Water, exemplo ${i + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                  <video src={item.src} muted loop autoPlay playsInline preload="metadata" aria-label={`Vídeo criado com IA para a Pro Water, exemplo ${i + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                 )}
               </button>
             </div>
@@ -317,8 +339,15 @@ function Lightbox({ item, index, colors: C, onClose }: { item: MoodboardItem; in
           ×
         </button>
         {item.type === "image" ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={item.src} alt={`Post criado com IA para a Pro Water, exemplo ${index + 1}, em tela cheia`} style={{ display: "block", width: "100%", maxHeight: "88vh", objectFit: "contain", borderRadius: 10, border: `1px solid ${C.border}` }} />
+          <Image
+            src={item.src}
+            alt={`Post criado com IA para a Pro Water, exemplo ${index + 1}, em tela cheia`}
+            width={item.width}
+            height={item.height}
+            sizes="(min-width: 700px) 640px, 92vw"
+            loading="eager"
+            style={{ display: "block", width: "100%", height: "auto", maxHeight: "88vh", objectFit: "contain", borderRadius: 10, border: `1px solid ${C.border}` }}
+          />
         ) : (
           <video src={item.src} controls autoPlay loop playsInline aria-label={`Vídeo criado com IA para a Pro Water, exemplo ${index + 1}, em tela cheia`} style={{ display: "block", width: "100%", maxHeight: "88vh", borderRadius: 10, border: `1px solid ${C.border}` }} />
         )}

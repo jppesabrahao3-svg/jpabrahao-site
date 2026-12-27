@@ -22,8 +22,10 @@ type Colors = {
   green: string
   greenDim: string
   greenFaint: string
+  greenLight: string
   text: string
   muted: string
+  darkMuted: string
 }
 
 /* ---------- Demo: Automação Comercial ---------- */
@@ -381,8 +383,8 @@ export default function CasesSection({
               <>
                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
                   <div>
-                    <div style={{ fontSize: 11, color: C.muted, marginBottom: 6, letterSpacing: "0.04em" }}>{c.company}</div>
-                    <div style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: 16, color: C.text }}>{c.project}</div>
+                    <div style={{ fontSize: 11, color: "var(--ec-caption)", marginBottom: 6, letterSpacing: "0.04em" }}>{c.company}</div>
+                    <div style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: 16, color: "var(--ec-primary)" }}>{c.project}</div>
                   </div>
                   <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: "0.05em", color: C.green, backgroundColor: C.greenFaint, padding: "4px 10px", borderRadius: 4, whiteSpace: "nowrap" as const }}>
                     {c.tag}
@@ -392,7 +394,7 @@ export default function CasesSection({
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <div style={{ backgroundColor: C.surface, borderRadius: 6, padding: "12px 14px", borderLeft: "3px solid #2E3E2E" }}>
                     <div style={{ fontSize: 10, color: C.muted, textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 6, fontWeight: 600 }}>Antes</div>
-                    <div style={{ fontSize: 16, color: C.muted, lineHeight: 1.7 }}>{c.before}</div>
+                    <div style={{ fontSize: 16, color: C.text, lineHeight: 1.7 }}>{c.before}</div>
                   </div>
                   <div style={{ textAlign: "center" as const, color: C.green, fontSize: 18, lineHeight: 1 }}>↓</div>
                   <div style={{ backgroundColor: C.greenFaint, borderRadius: 6, padding: "12px 14px", borderLeft: `3px solid ${C.green}` }}>
@@ -401,24 +403,24 @@ export default function CasesSection({
                   </div>
                 </div>
 
-                <div style={{ fontSize: 12, color: C.green, fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
+                <div style={{ fontSize: 12, color: "var(--ec-link)", fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
                   Ver demonstração <span aria-hidden>→</span>
                 </div>
               </>
             )
 
             const cardStyle: CSSProperties = {
-              textAlign: "left" as const, backgroundColor: C.card, border: `1px solid ${C.border}`,
+              textAlign: "left" as const,
               borderRadius: 8, padding: "28px 24px", display: "flex", flexDirection: "column", gap: 20,
               font: "inherit", color: "inherit", width: "100%", textDecoration: "none",
             }
 
             return demoHref ? (
-              <Link key={c.project} href={demoHref} className="case-card" style={cardStyle}>
+              <Link key={c.project} href={demoHref} className="case-card elevated-card" style={cardStyle}>
                 {cardContent}
               </Link>
             ) : (
-              <button key={c.project} type="button" className="case-card" onClick={() => setOpenIndex(i)} style={cardStyle}>
+              <button key={c.project} type="button" className="case-card elevated-card" onClick={() => setOpenIndex(i)} style={cardStyle}>
                 {cardContent}
               </button>
             )
@@ -450,7 +452,7 @@ export default function CasesSection({
 
             <CaseDemo colors={C} />
 
-            <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.7, marginTop: 22 }}>{active.after}</p>
+            <p style={{ fontSize: 16, color: C.text, lineHeight: 1.7, marginTop: 22 }}>{active.after}</p>
             <div style={{ fontSize: 11, color: C.muted, marginTop: 12, fontStyle: "italic" as const }}>
               Demonstração com dados fictícios, para ilustrar a capacidade técnica.
             </div>

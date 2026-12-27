@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arara de clientes — JP Abrahão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C1009; --surface:#131A0F; --card:#253619; --border:#3A5228;
+  --green:#2FA36B; --green-light:#7FD4A2; --green-dim:#1A5C3C; --green-faint:#0D2318;
+  --text:#E8EDE6; --muted:#9DB096;
+  --metal:#4C6B3C; --metal-top:#86A472;
+  --sora:'Sora',system-ui,sans-serif; --fraunces:'Fraunces',Georgia,serif; --inter:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--inter);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 18px}}
+
+.intro{padding:56px 0 6px}
+.eyebrow{font-family:var(--sora);font-size:12px;letter-spacing:.14em;color:var(--green);margin-bottom:12px}
+h1{font-family:var(--fraunces);font-weight:600;font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.015em;max-width:16ch}
+.sub{color:var(--text);max-width:56ch;margin-top:14px}
+
+/* ================= ARARA ================= */
+.arara{padding:46px 0 0;user-select:none}
+.arara-label{font-family:var(--sora);font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:16px}
+
+.palco{position:relative}
+
+/* o cano fica fixo; os quadros deslizam por baixo dele */
+.trilho{position:absolute;top:16px;left:0;right:0;height:7px;z-index:1;pointer-events:none}
+.trilho .cano{position:absolute;inset:0;background:var(--metal);border-radius:4px;
+  border-top:1px solid var(--metal-top)}
+.trilho .pe{position:absolute;top:-4px;width:13px;height:15px;border-radius:5px;background:var(--metal-top)}
+.trilho .pe.esq{left:0}
+.trilho .pe.dir{right:0}
+
+.pista{position:relative;z-index:2;overflow-x:auto;overflow-y:hidden;cursor:grab;
+  padding:8px 0 64px;scrollbar-width:none}
+.pista::-webkit-scrollbar{display:none}
+.pista.arrastando{cursor:grabbing}
+.fila{display:flex;align-items:flex-start;gap:26px;padding:0 26px;width:max-content}
+
+/* --------- cada quadro pendurado --------- */
+.placa{
+  position:relative;flex:0 0 auto;background:none;border:none;padding:0;cursor:pointer;
+  font-family:inherit;text-align:left;
+  transform-origin:50% 11px;          /* pivô na argola */
+  transition:transform .5s cubic-bezier(.22,1.1,.36,1), filter .3s;
+  will-change:transform;
+}
+.placa:focus-visible{outline:none}
+
+/* fios que sustentam o quadro */
+.fios{display:block;width:214px;height:44px}
+.fios .arg{fill:none;stroke:var(--metal-top);stroke-width:2.6}
+.fios .fio{stroke:var(--metal-top);stroke-width:1.4;opacity:.75}
+
+.quadro{
+  width:214px;min-height:352px;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:13px;transition:background .25s,border-color .25s;
+}
+.placa:hover .quadro{border-color:var(--green-dim)}
+.placa:focus-visible .quadro{outline:2px solid var(--green-light);outline-offset:3px}
+
+/* logo em formato post (quadrado) */
+.logo-post{
+  width:74px;height:74px;margin:0 auto 12px;border-radius:9px;
+  background:var(--green-faint);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  font-family:var(--sora);font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--green-light);
+  transition:background .25s,border-color .25s,color .25s;
+}
+.logo-post img{width:100%;height:100%;object-fit:contain;padding:8px}
+
+/* mosaico: um post grande e dois menores ao lado */
+.posts{display:grid;grid-template-columns:1.08fr 1fr;grid-template-rows:44px 44px;gap:6px;margin-bottom:12px}
+.posts i{display:block;border-radius:7px;background-size:cover;background-position:center;
+  border:1px solid var(--border);transition:border-color .25s}
+.posts i:first-child{grid-row:1 / span 2}
+
+.info{border-top:1px solid var(--border);padding-top:11px;flex:1;display:flex;flex-direction:column;transition:border-color .25s}
+.nome{font-family:var(--sora);font-size:14.5px;font-weight:600;line-height:1.25;transition:color .25s}
+.tipo{font-size:11.5px;color:var(--green-light);line-height:1.35;margin-top:3px;transition:color .25s}
+.servico{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px;transition:color .25s;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qtd{font-family:var(--sora);font-size:11px;letter-spacing:.06em;color:var(--green-light);margin-top:auto;padding-top:10px;transition:color .25s}
+
+/* --------- selecionado --------- */
+.placa[aria-pressed="true"]{z-index:5}
+.placa[aria-pressed="true"] .quadro{background:var(--green);border-color:var(--green)}
+.placa[aria-pressed="true"] .logo-post{background:#06200F;border-color:#06200F;color:var(--green-light)}
+.placa[aria-pressed="true"] .posts i,
+.placa[aria-pressed="true"] .info{border-color:rgba(6,32,15,.3)}
+.placa[aria-pressed="true"] .nome{color:#06200F}
+.placa[aria-pressed="true"] .tipo{color:#06200F}
+.placa[aria-pressed="true"] .servico{color:#0B3A22}
+.placa[aria-pressed="true"] .qtd{color:#06200F}
+.placa[aria-pressed="true"] .fios .arg{stroke:var(--green-light)}
+.placa[aria-pressed="true"] .fios .fio{stroke:var(--green-light);opacity:1}
+
+@keyframes balanco{
+  0%  {transform:rotate(var(--giro))}
+  20% {transform:rotate(calc(var(--giro) * -1.6 + 4deg))}
+  45% {transform:rotate(-2.2deg)}
+  70% {transform:rotate(1.2deg)}
+  88% {transform:rotate(-.5deg)}
+  100%{transform:rotate(0deg)}
+}
+.placa.balancando{animation:balanco 1s cubic-bezier(.32,.86,.34,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  .placa,.placa.balancando{animation:none!important;transition:none!important;transform:none!important}
+}
+@media(max-width:700px){
+  .fila{gap:18px;padding:0 18px}
+  .fios{width:186px}
+  .quadro{width:186px;min-height:332px}
+  .logo-post{width:64px;height:64px}
+}
+
+.dica{font-family:var(--sora);font-size:11.5px;color:var(--muted);letter-spacing:.04em;margin-top:-44px}
+.sel{padding:34px 0 90px;font-family:var(--sora);font-size:14px;color:var(--green-light)}
+</style>
+</head>
+<body>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="eyebrow">TRABALHOS</div>
+    <h1>Peças que foram pro ar e deram resultado.</h1>
+    <p class="sub">Escolha um cliente na arara para ver o que foi feito.</p>
+  </div>
+</section>
+
+<section class="arara">
+  <div class="wrap"><div class="arara-label">CLIENTES</div></div>
+  <div class="palco">
+    <div class="trilho" aria-hidden="true">
+      <span class="pe esq"></span><div class="cano"></div><span class="pe dir"></span>
+    </div>
+    <div class="pista" id="pista">
+      <div class="fila" id="fila" role="group" aria-label="Selecionar cliente"></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="dica">arraste para o lado · clique para abrir</div></div>
+</section>
+
+<div class="wrap"><div class="sel" id="sel"></div></div>
+
+<script>
+const CLIENTES=[
+ {id:"prowater",nome:"Pro Water",qtd:22,
+  tipo:"Indústria de produtos de limpeza",
+  servico:"Marketing 360: conteúdo, campanha e relatório mensal ligado à venda.",
+  tons:["#16301F","#1C3D28","#12291A"]},
+ {id:"ccf",nome:"CCF Elétricos",qtd:11,
+  tipo:"Distribuidora de material elétrico",
+  servico:"Sistema interno de homologação e conteúdo técnico do setor.",
+  tons:["#1A3524","#14301E","#1E3B28"]},
+ {id:"fofo",nome:"Fofo Cozinha",qtd:8,
+  tipo:"Marca de alimentação",
+  servico:"Identidade visual e rotina mensal de conteúdo.",
+  tons:["#1E3A26","#172F1F","#22402B"]},
+ {id:"sondder",nome:"Sondder",qtd:14,
+  tipo:"Agência de presença digital",
+  servico:"Material comercial e proposta para captação de clientes.",
+  tons:["#15311F","#1B3926","#11281A"]},
+ {id:"cotta",nome:"Cotta Bank",qtd:6,
+  tipo:"Serviço financeiro",
+  servico:"Construção de marca e presença digital do zero.",
+  tons:["#193522","#132C1C","#1D3B27"]}
+];
+
+/* inclinações naturais — nenhum quadro pendura perfeitamente reto */
+const GIROS=[-1.8,1.4,-2.2,1.1,-1.3,2.0,-1.6];
+let ativo=CLIENTES[0].id, arrastou=false;
+
+function montar(){
+  const fila=document.getElementById("fila"); fila.innerHTML="";
+  CLIENTES.forEach((c,i)=>{
+    const giro=GIROS[i%GIROS.length];
+    const b=document.createElement("button");
+    b.className="placa";
+    b.style.setProperty("--giro",giro+"deg");
+    b.setAttribute("aria-pressed", c.id===ativo);
+    b.style.transform = c.id===ativo ? "rotate(0deg)" : `rotate(${giro}deg)`;
+    b.innerHTML=`
+      <svg class="fios" viewBox="0 0 214 44" aria-hidden="true">
+        <circle class="arg" cx="107" cy="11" r="6"/>
+        <path class="fio" d="M107 17 L16 44"/>
+        <path class="fio" d="M107 17 L198 44"/>
+      </svg>
+      <div class="quadro">
+        <div class="logo-post">${c.nome.split(" ").map(w=>w[0]).join("").slice(0,3).toUpperCase()}</div>
+        <div class="posts">
+          <i style="background:${c.tons[0]}"></i>
+          <i style="background:${c.tons[1]}"></i>
+          <i style="background:${c.tons[2]}"></i>
+        </div>
+        <div class="info">
+          <div class="nome">${c.nome}</div>
+          <div class="tipo">${c.tipo}</div>
+          <div class="servico">${c.servico}</div>
+          <div class="qtd">${c.qtd} peças</div>
+        </div>
+      </div>`;
+    b.addEventListener("click",()=>{ if(!arrastou) escolher(c.id,b); });
+    fila.appendChild(b);
+  });
+  mostrar();
+}
+
+function escolher(id,el){
+  ativo=id;
+  document.querySelectorAll(".placa").forEach((n,i)=>{
+    n.setAttribute("aria-pressed","false");
+    n.style.transform=`rotate(${GIROS[i%GIROS.length]}deg)`;
+    n.classList.remove("balancando");
+  });
+  el.setAttribute("aria-pressed","true");
+  el.style.transform="rotate(0deg)";
+  void el.offsetWidth;
+  el.classList.add("balancando");
+  el.addEventListener("animationend",()=>el.classList.remove("balancando"),{once:true});
+  el.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  mostrar();
+}
+
+function mostrar(){
+  const c=CLIENTES.find(x=>x.id===ativo);
+  document.getElementById("sel").textContent=`↓ mostrando ${c.qtd} peças de ${c.nome}`;
+}
+
+/* arrastar a arara */
+const pista=document.getElementById("pista");
+let baixo=false,x0=0,s0=0;
+pista.addEventListener("pointerdown",e=>{baixo=true;arrastou=false;x0=e.clientX;s0=pista.scrollLeft;pista.classList.add("arrastando");});
+pista.addEventListener("pointermove",e=>{
+  if(!baixo)return;
+  const d=e.clientX-x0;
+  if(Math.abs(d)>4)arrastou=true;
+  pista.scrollLeft=s0-d;
+});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>
+  pista.addEventListener(ev,()=>{baixo=false;pista.classList.remove("arrastando");setTimeout(()=>arrastou=false,60);}));
+
+montar();
+</script>
+</body>
+</html>
