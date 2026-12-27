@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# skills de terceiros: 43 MB e tres delas tem .git proprio,
+# o que viraria submodulo quebrado no repo publico.
+# As skills proprias ficam versionadas.
+.claude/skills/*
+!.claude/skills/jp-ambiente/
+!.claude/skills/jp-marca/
